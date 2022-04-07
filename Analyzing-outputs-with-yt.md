@@ -10,4 +10,8 @@ It works, but the standard fields such as `('gas', 'density')` are not defined. 
 ('boxlib', 'y-RadFlux'), ('boxlib', 'z-GasMomentum'), ('boxlib', 'z-RadFlux')]
 ```
 
-This [WarpX script](https://warpx.readthedocs.io/en/latest/dataanalysis/plot_parallel.html) may be useful as a starting point (you will have to modify the variables/fields that it reads).
+(For details, see the [yt documentation on reading AMReX data](https://yt-project.org/doc/examining/loading_data.html#amrex-boxlib-data).)
+
+One of the most useful things to do is to convert the data into a uniform-resolution NumPy array with the [covering_grid](https://yt-project.org/doc/examining/low_level_inspection.html#examining-grid-data-in-a-fixed-resolution-array) function.
+
+This [WarpX script](https://warpx.readthedocs.io/en/latest/dataanalysis/plot_parallel.html) may be useful as a starting point for visualizing a time series of outputs. This script will require some modification to work with Quokka outputs.
