@@ -1,6 +1,6 @@
 ### Using yt to analyze Quokka simulations
 
-_Caution_: There are [known bugs](https://github.com/yt-project/yt/issues/3889) that affect Quokka outputs. PlotfileTools can be used instead for axis-aligned slice plots.
+_Caution_: There are [known bugs](https://github.com/yt-project/yt/issues/3889) that affect Quokka outputs. [PlotfileTools](https://github.com/BenWibking/quokka/wiki/Analyzing-outputs-with-AMReX-PlotfileTools) can be used instead for axis-aligned slice plots.
 
 It works, but the standard fields such as `('gas', 'density')` are not defined. Instead, you have to use non-standard fields. Run `ds.field_list` to see the fields that exist in the plotfiles. These should be:
 
