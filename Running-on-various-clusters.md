@@ -1,12 +1,6 @@
 ## Running on Gadi (NCI Australia)
 
-Use the `openmpi/4.1.3` module.
-
-The provided HDF5 modules do not work. However, you can build it yourself:
-1. Download [HDF5 v1.13.0 sources](https://portal.hdfgroup.org/display/support/HDF5+1.13.0#files) and extract
-3. Build with `./configure --prefix=$HOME/hdf5 --enable-parallel --enable-parallel-tools`
-4. Run `make -j` and `make install`
-5. Add `$HOME/hdf5/bin` to `PATH` and add `$HOME/hdf5/lib` to `LD_LIBRARY_PATH`
+Use the `openmpi/4.1.3` module, and build with gcc/system or gcc/11.1.0, and use cuda/11.4.1.
 
 ### Using VisIt
 
