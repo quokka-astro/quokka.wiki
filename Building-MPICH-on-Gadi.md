@@ -1,4 +1,4 @@
-This is needed to fully overlap communication and computation, since OpenMPI does not have software progress threads needed to progress communication on shared memory transports (e.g., xpmem).
+This is needed to fully overlap communication and computation, since OpenMPI does not have software progress threads needed to make asynchronous progress on shared memory transports (e.g., xpmem).
 
 This has been tested with MPICH 4.0.2 (available [here](https://www.mpich.org/static/downloads/4.0.2/mpich-4.0.2.tar.gz)).
 
