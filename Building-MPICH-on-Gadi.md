@@ -1,0 +1,16 @@
+This is needed to fully overlap communication and computation, since OpenMPI does not have software progress threads needed to progress communication on shared memory transports (e.g., xpmem).
+
+**Patch:**
+Change `torque` to `pbs` on line [src/pm/hydro/configure.ac:256](https://github.com/pmodels/mpich/blob/dad7946b2df04f26f7edcb01e1da1bb01f4bfa2e/src/pm/hydra/configure.ac#L256).
+
+**Run autoconf:**
+`./autoconf.sh`
+
+**Configure:**
+`./configure --with-device=ch4:ucx --with-ucx=/apps/ucx/1.12.0 --with-cuda=/apps/cuda/11.7.0 --with-hcoll=/apps/hcoll/4.7.3202 --with-pbs=/opt/pbs/default --prefix=/g/data/jh2/bw0729/mpich_ucx_cuda`
+
+**Build:**
+`make -j8`
+
+**Install:**
+`make install`
