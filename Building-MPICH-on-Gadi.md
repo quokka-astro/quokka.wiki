@@ -11,7 +11,7 @@ Change `torque` to `pbs` on line [src/pm/hydro/configure.ac:256](https://github.
 `./autoconf.sh`
 
 **Configure:**
-`./configure --with-device=ch4:ucx --with-ucx=/apps/ucx/1.12.0 --with-cuda=/apps/cuda/11.7.0 --with-hcoll=/apps/hcoll/4.7.3202 --with-pbs=/opt/pbs/default --prefix=/g/data/jh2/bw0729/mpich_ucx_cuda`
+`./configure --with-device=ch4:ucx --with-ucx=/apps/ucx/1.12.0 --with-cuda=/apps/cuda/11.7.0 --with-pbs=/opt/pbs/default --prefix=/g/data/jh2/bw0729/mpich_ucx_cuda`
 
 **Build:**
 `make -j8`
