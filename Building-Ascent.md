@@ -4,7 +4,8 @@ Ascent is not installed on any clusters we use by default, so you have to compil
 ## Compiling Ascent
 1. Run `spack external find`.
 2. Make sure there are entries listed for `hdf5`, `cuda`, and `openmpi` in your `~/.spack/packages.yaml` file. [Add `buildable: False`](https://spack.readthedocs.io/en/latest/build_settings.html#external-packages) to each entry.
-3. Run `spack install ascent+cuda+vtkh~fortran cuda_arch=70,80 ^conduit~parmetis~fortran`
+3. Run `spack fetch --dependencies ascent+cuda+vtkh~fortran cuda_arch=70,80 ^conduit~parmetis~fortran`
+3. On a dedicated compute node, run `spack install ascent+cuda+vtkh~fortran cuda_arch=70,80 ^conduit~parmetis~fortran`
 
 ## Compiling Quokka
 1. Load Ascent: `spack load ascent`
