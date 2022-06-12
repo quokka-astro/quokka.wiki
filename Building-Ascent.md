@@ -11,4 +11,4 @@ Ascent is not installed on any clusters we use by default, so you have to compil
 2. Add `-DAMReX_ASCENT=ON -DAMReX_CONDUIT=ON` to your CMake options.
 
 ## Customizing the visualization
-Add an `ascent_actions.yaml` file to the simulation working directory. This file can even be edited while the simulation is running!
+Add an [`ascent_actions.yaml` file](https://ascent.readthedocs.io/en/latest/Actions/Actions.html) to the simulation working directory. This file can even be edited while the simulation is running!
