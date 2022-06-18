@@ -4,8 +4,8 @@ Ascent is not installed on any clusters we use by default, so you have to compil
 ## Compiling Ascent
 1. Run `spack external find`.
 2. Make sure there are entries listed for `hdf5`, `cuda`, and `openmpi` in your `~/.spack/packages.yaml` file. [Add `buildable: False`](https://spack.readthedocs.io/en/latest/build_settings.html#external-packages) to each entry.
-3. Run `spack fetch --dependencies ascent@develop+cuda+vtkh~fortran cuda_arch=70 ^conduit~parmetis~fortran`
-3. On a dedicated compute node, run `spack install ascent@develop+cuda+vtkh~fortran cuda_arch=70 ^conduit~parmetis~fortran`
+3. Run `spack fetch --dependencies ascent@develop+cuda+vtkh~fortran~shared cuda_arch=70 ^conduit~parmetis~fortran`
+3. On a dedicated compute node, run `spack install ascent@develop+cuda+vtkh~fortran~shared cuda_arch=70 ^conduit~parmetis~fortran`
 
 (For A100 GPUs, change the above lines to `cuda_arch=80`. Currently, it's not possible to [build for both GPU models](https://github.com/Alpine-DAV/ascent/issues/950#issuecomment-1153243232) at the same time.)
 
