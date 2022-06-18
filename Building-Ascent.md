@@ -16,3 +16,6 @@ Ascent is not installed on any clusters we use by default, so you have to compil
 
 ## Customizing the visualization
 Add an [`ascent_actions.yaml` file](https://ascent.readthedocs.io/en/latest/Actions/Actions.html) to the simulation working directory. This file can even be edited while the simulation is running!
+
+## Caveats
+There is currently a bug when visualizing AMR simulations (https://github.com/Alpine-DAV/ascent/issues/955).
