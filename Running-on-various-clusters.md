@@ -1,6 +1,6 @@
 ## Running on Gadi (NCI Australia)
 
-Use the `openmpi/4.1.3` module, and build with gcc/system or gcc/11.1.0, and use cuda/11.4.1.
+Use the `openmpi/4.1.4` module, and build with gcc/system or gcc/11.1.0, and use cuda/11.7.0
 
 ### Using VisIt
 
