@@ -13,3 +13,9 @@ Then a single-node test job can be run with:
 cd ..
 sbatch scripts/setonix-1node.submit
 ```
+
+In some cases, we are *still* (August 2023) seeing intermittent issues with the Slingshot network. Hopefully these will be fixed with the next Slingshot software upgrade, but for now, it is recommended to add
+```
+export FI_CXI_RX_MATCH_MODE=software
+```
+in all job scripts.
