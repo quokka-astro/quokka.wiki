@@ -14,8 +14,7 @@ cd ..
 sbatch scripts/setonix-1node.submit
 ```
 
-### [OBSOLETE] Workaround for interconnect issues
-*Note: This should no longer be necessary.*
+### Workaround for interconnect issues
 
 In some cases, we are *still* (August 2023) seeing intermittent issues with the Slingshot network. Hopefully these will be fixed with the next Slingshot software upgrade, but for now, it is recommended to add
 ```
