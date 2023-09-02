@@ -1,6 +1,8 @@
 Ascent allows you to generate visualizations (as PNG images) of each plotfile while the simulation is running, without any extra effort.
 Ascent is not installed on any clusters we use by default, so you have to compile it yourself.
 
+**Note: the modules on Setonix are too old to be able to build Ascent.**
+
 ## Compiling Ascent
 1. Run `spack external find`.
 2. Make sure there are entries listed for `hdf5`, `cuda`, and `openmpi` in your `~/.spack/packages.yaml` file. [Add `buildable: False`](https://spack.readthedocs.io/en/latest/build_settings.html#external-packages) to each entry.
