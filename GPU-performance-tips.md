@@ -1,0 +1,25 @@
+### Prerequisites
+
+* Understand what a GPU kernel is: https://en.wikipedia.org/wiki/Compute_kernel
+  * See also: https://cvw.cac.cornell.edu/gpu-architecture/gpu-characteristics/kernel_sm
+
+* Know that calling `amrex::ParallelFor` launches a GPU kernel (when GPU support is enabled at compile time).
+
+### GPU hardware characteristics
+
+GPUs have hardware design features that make their performance characteristics significantly different from CPUs. In practice, there only two things that matter for GPU performance that have no analogue with respect to CPU performance:
+
+* *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 5-10 us, but it can vary depending on the kernel, the hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). This is the case for all GPU vendors, but latency is generally longer for AMD and Intel GPUs.
+
+* *Register pressure:* the number of registers per thread available for use by a given kernel is limited to 255 (on NVIDIA GPUs, similar limits apply for other GPUs). This is also a fundamental hardware limitation. If a kernel needs more registers than are available in the register file, the compiler will "spill" registers to memory, which will then make the kernel run very slowly. Alternatively, the number of concurrent threads can be reduced, which increases the number of registers available for each thread.
+
+### Guidelines
+
+* Combine operations into fewer kernels in order to reduce the fraction of time lost to kernel launch latency
+  * This can also be done by using the `MultiFab` version of `ParallelFor` that operates on all of the FABs at once, rather than launching a separate kernel for each FAB. This should not increase register pressure.
+  * *However,* combining multiple kernels can increase register pressure, which can decrease performance. There is no real way to know a priori whether there will be a net performance gain or loss without trying it out. The strategy that yields the best performance may be different for GPUs from different vendors!
+
+* Split operations into multiple kernels in order to decrease register pressure
+  * *However,* this may increase the time lost due to kernel launch latency. This is an engineering trade-off that must be determined by performance measurements on the GPU hardware. This trade-off may be different on GPUs from different vendors!
+
+* *Experts only:* Manually tune the number of GPU threads per block on a kernel-by-kernel basis. This can reduce register pressure by allowing each thread to use more registers. Note that this is an advanced optimization and should only be done with careful performance measurements done on multiple GPUs. See: https://amrex-codes.github.io/amrex/docs_html/GPU.html#gpu-block-size
