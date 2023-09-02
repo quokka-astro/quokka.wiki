@@ -7,7 +7,7 @@
 
 ### GPU hardware characteristics
 
-GPUs have hardware design features that make their performance characteristics significantly different from CPUs. In practice, there only two things that matter for GPU performance that have no analogue with respect to CPU performance:
+GPUs have hardware design features that make their performance characteristics significantly different from CPUs. In practice, there only two things that matter for GPU performance:
 
 * *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 5-10 us, but it can vary depending on the kernel, the hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). This is the case for all GPU vendors, but latency is generally longer for AMD and Intel GPUs.
 
