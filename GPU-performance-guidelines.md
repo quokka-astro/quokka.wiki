@@ -14,6 +14,9 @@ GPUs have hardware design features that make their performance characteristics s
 * *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 5-10 us, but it can vary depending on the kernel, the hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). This is the case for all GPU vendors, but latency is generally longer for AMD and Intel GPUs.
 
 * *Register pressure:* the number of registers per thread available for use by a given kernel is limited to 255 (on NVIDIA GPUs, similar limits apply for other GPUs). This is also a fundamental hardware limitation. If a kernel needs more registers than are available in the register file, the compiler will "spill" registers to memory, which will then make the kernel run very slowly. Alternatively, the number of concurrent threads can be reduced, which increases the number of registers available for each thread.
+  * For more details, see:
+    * https://gpuopen.com/learn/amd-lab-notes/amd-lab-notes-register-pressure-readme/
+    * https://www.olcf.ornl.gov/wp-content/uploads/Intro_Register_pressure_ORNL_20220812_2083.pdf
 
 ### What about network / MPI communication latency?
 
