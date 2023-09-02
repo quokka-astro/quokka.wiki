@@ -6,3 +6,10 @@ The best way to debug on GPUs is to... not debug on GPUs. That is, it is always 
 * Build Quokka without GPU support but with `-DCMAKE_BUILD_TYPE=Debug` and re-run. If there are any array out-of-bounds errors, it will stop and report exactly which array is being accessed out-of-bounds and what the indices are. The only downside is that Quokka will run very slowly in this mode.
 * Build Quokka without GPU support but with `-DCMAKE_BUILD_TYPE=Release -DENABLE_ASAN=ON`. This turns on the AddressSanitizer, which checks for out-of-bounds array accesses and other memory bugs, but can be faster than the previous method.
 
+### How to actually debug on GPUs
+
+As an _absolute last resort_ if it is impossible to reproduce the error you are seeing on a CPU-only run, then the best option is to:
+* downsize the simulation to fit on a single GPU
+* start the simulation from within CUDA-GDB (see the documentation here: https://docs.nvidia.com/cuda/cuda-gdb/index.html)
+* hope CUDA-GDB does not itself crash
+* hope CUDA-GDB produces a useful error message that you can analyze
