@@ -15,9 +15,9 @@ GPUs have hardware design features that make their performance characteristics s
 
 ### What about network / MPI communication latency?
 
-An old rule of thumb for CPU-based MPI codes is that communication latency often limits performance when scaling to large number of CPU cores / MPI ranks. We have found that this is *not* the case for Quokka or similar codes (by, e.g., adding additional dummy variables to the state arrays). Communication performance appears to (virtually always) be *bandwidth limited*. There are two likely reasons for this:
-* GPU node performance is about 10x faster than CPU node performance, but network bandwidth is (at best) 2-4x larger on GPU nodes compared to CPU nodes
-* GPU kernel launch latency (5-10 microseconds) is larger than the minimum MPI message latency (i.e., the latency for small messages to travel between nodes) (2-3 microseconds).
+An old rule of thumb for CPU-based MPI codes is that communication latency often limits performance when scaling to large number of CPU cores / MPI ranks. We have found that this is *not* the case for Quokka when running on GPU nodes (by, e.g., adding additional dummy variables to the state arrays). Communication performance appears to (virtually always) be *bandwidth limited*. There are two likely reasons for this:
+* GPU node performance is about 10x faster than CPU node performance, whereas network bandwidth is only 2-4x larger on GPU nodes compared to CPU nodes. The network bandwidth to compute ratio is therefore *lower* on GPU nodes than on CPU nodes.
+* GPU kernel launch latency (5-10 microseconds) is often larger than the minimum MPI message latency (i.e., the latency for small messages to travel between nodes) (2-3 microseconds).
 
 ### Guidelines
 
