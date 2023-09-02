@@ -10,6 +10,6 @@ The best way to debug on GPUs is to... not debug on GPUs. That is, it is always 
 
 As an _absolute last resort_ if it is impossible to reproduce the error you are seeing on a CPU-only run, then the best option is to:
 * downsize the simulation to fit on a single GPU
-* start the simulation from within CUDA-GDB (see the documentation here: https://docs.nvidia.com/cuda/cuda-gdb/index.html)
+* start the simulation on an NVIDIA GPU from within CUDA-GDB (see the documentation here: https://docs.nvidia.com/cuda/cuda-gdb/index.html)
 * hope CUDA-GDB does not itself crash
 * hope CUDA-GDB produces a useful error message that you can analyze
