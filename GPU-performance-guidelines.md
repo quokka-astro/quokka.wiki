@@ -11,7 +11,7 @@
 
 GPUs have hardware design features that make their performance characteristics significantly different from CPUs. In practice, there only two things that matter for GPU performance:
 
-* *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 5-10 us, but it can vary depending on the kernel, the hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). This is the case for all GPU vendors, but latency is generally longer for AMD and Intel GPUs.
+* *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 3-10 us, but it can vary depending on the compute kernel, the GPU hardware, the CPU hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). This is the case for all GPU vendors, but latency is generally longer for AMD and Intel GPUs.
 
 * *Register pressure:* the number of registers per thread available for use by a given kernel is limited to 255 (on NVIDIA GPUs, similar limits apply for other GPUs). This is also a fundamental hardware limitation. If a kernel needs more registers than are available in the register file, the compiler will "spill" registers to memory, which will then make the kernel run very slowly. Alternatively, the number of concurrent threads can be reduced, which increases the number of registers available for each thread.
   * For more details, see:
@@ -22,7 +22,7 @@ GPUs have hardware design features that make their performance characteristics s
 
 An old rule of thumb for CPU-based MPI codes is that communication latency often limits performance when scaling to large number of CPU cores / MPI ranks. We have found that this is *not* the case for Quokka when running on GPU nodes (by, e.g., adding additional dummy variables to the state arrays). Communication performance appears to (virtually always) be *bandwidth limited*. There are two likely reasons for this:
 * GPU node performance is about 10x faster than CPU node performance, whereas network bandwidth is only 2-4x larger on GPU nodes compared to CPU nodes. The network bandwidth to compute ratio is therefore *lower* on GPU nodes than on CPU nodes.
-* GPU kernel launch latency (5-10 microseconds) is often larger than the minimum MPI message latency (i.e., the latency for small messages to travel between nodes) (2-3 microseconds).
+* GPU kernel launch latency (3-10 microseconds) is often larger than the minimum MPI message latency (i.e., the latency for small messages to travel between nodes) (2-3 microseconds).
 
 ### Guidelines
 
