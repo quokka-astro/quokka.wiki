@@ -4,6 +4,7 @@ The best way to debug on GPUs is to... not debug on GPUs. That is, it is always 
 
 * Try to shrink the problem to a size that can run on a single node, or (even better) a single MPI rank / CPU core, but where it still exhibits the error that you are trying to debug.
 * Build Quokka without GPU support but with `-DCMAKE_BUILD_TYPE=Debug` and re-run. If there are any array out-of-bounds errors, it will stop and report exactly which array is being accessed out-of-bounds and what the indices are. The only downside is that Quokka will run very slowly in this mode.
+  * For more details, see: https://amrex-codes.github.io/amrex/docs_html/Debugging.html
 * Build Quokka without GPU support but with `-DCMAKE_BUILD_TYPE=Release -DENABLE_ASAN=ON`. This turns on the AddressSanitizer, which checks for out-of-bounds array accesses and other memory bugs. This is faster than the previous method, but it produces less informative error messages (e.g., no array indices).
   * For more information, see: https://www.osc.edu/resources/getting_started/howto/howto_use_address_sanitizer
 
@@ -14,3 +15,5 @@ As an _absolute last resort_ if it is impossible to reproduce the error you are 
 * start the simulation on an NVIDIA GPU from within CUDA-GDB (see the documentation here: https://docs.nvidia.com/cuda/cuda-gdb/index.html)
 * hope CUDA-GDB does not itself crash
 * hope CUDA-GDB produces a useful error message that you can analyze
+
+For more details, see: https://amrex-codes.github.io/amrex/docs_html/Debugging.html#basic-gpu-debugging
