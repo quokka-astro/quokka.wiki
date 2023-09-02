@@ -11,7 +11,7 @@
 
 GPUs have hardware design features that make their performance characteristics significantly different from CPUs. In practice, there only two things that matter for GPU performance:
 
-* *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 3-10 us, but it can vary depending on the compute kernel, the GPU hardware, the CPU hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). This is the case for all GPU vendors, but latency is generally longer for AMD and Intel GPUs.
+* *Kernel launch latency:* this is a fundamental hardware characteristic of GPUs. It takes several microseconds (typically 3-10 us, but it can vary depending on the compute kernel, the GPU hardware, the CPU hardware, and the driver) to launch a GPU kernel (i.e., to start running the code within an `amrex::ParallelFor` on the GPU). In practice, latency is generally longer for AMD and Intel GPUs.
 
 * *Register pressure:* the number of registers per thread available for use by a given kernel is limited to the size of the GPU register file divided by the number of threads. If a kernel needs more registers than are available in the register file, the compiler will "spill" registers to memory, which will then make the kernel run very slowly. Alternatively, the number of concurrent threads can be reduced, which increases the number of registers available per thread.
   * For more details, see:
