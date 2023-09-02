@@ -3,6 +3,8 @@
 * Understand what a GPU kernel is: https://en.wikipedia.org/wiki/Compute_kernel
   * See also: https://cvw.cac.cornell.edu/gpu-architecture/gpu-characteristics/kernel_sm
 
+* Understand what a processor register is: https://en.wikipedia.org/wiki/Processor_register
+
 * Know that calling `amrex::ParallelFor` launches a GPU kernel (when GPU support is enabled at compile time).
 
 ### GPU hardware characteristics
