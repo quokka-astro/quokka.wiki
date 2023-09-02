@@ -13,6 +13,12 @@ GPUs have hardware design features that make their performance characteristics s
 
 * *Register pressure:* the number of registers per thread available for use by a given kernel is limited to 255 (on NVIDIA GPUs, similar limits apply for other GPUs). This is also a fundamental hardware limitation. If a kernel needs more registers than are available in the register file, the compiler will "spill" registers to memory, which will then make the kernel run very slowly. Alternatively, the number of concurrent threads can be reduced, which increases the number of registers available for each thread.
 
+### What about network / MPI communication latency?
+
+An old rule of thumb for CPU-based MPI codes is that communication latency often limits performance when scaling to large number of CPU cores / MPI ranks. We have found that this is *not* the case for Quokka or similar codes (by, e.g., adding additional dummy variables to the state arrays). Communication performance appears to (virtually always) be *bandwidth limited*. There are two likely reasons for this:
+* GPU node performance is about 10x faster than CPU node performance, but network bandwidth is (at best) 2-4x larger on GPU nodes compared to CPU nodes
+* GPU kernel launch latency (5-10 microseconds) is larger than the minimum MPI message latency (i.e., the latency for small messages to travel between nodes) (2-3 microseconds).
+
 ### Guidelines
 
 * Combine operations into fewer kernels in order to reduce the fraction of time lost to kernel launch latency
