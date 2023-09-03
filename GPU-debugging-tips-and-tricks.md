@@ -7,7 +7,7 @@ This is when the code accesses an array with an index that corresponds to an ele
 
 * accessing a host variable from the GPU
 
-The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code. Then the only way to detect this situation is to run Quokka under `cuda-gdb` (or the AMD equivalent).
+The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code -- for instance, this can happen when the GPU code tries to dereference a pointer to an address in CPU memory. Then the only way to detect this situation is to run Quokka under `cuda-gdb` (or the AMD equivalent).
 
 ### How to debug on GPUs
 
@@ -25,7 +25,7 @@ The best way to debug on GPUs is to... not debug on GPUs. That is, it is always 
 
 As an _absolute last resort_ if it is impossible to reproduce the error you are seeing on a CPU-only run, then the best option is to:
 * downsize the simulation to fit on a single GPU
-* start the simulation on an NVIDIA GPU from within CUDA-GDB (see the documentation here: https://docs.nvidia.com/cuda/cuda-gdb/index.html)
+* start the simulation on an NVIDIA GPU from within CUDA-GDB (see the documentation here: https://docs.nvidia.com/cuda/cuda-gdb/index.html and slides here: https://www.olcf.ornl.gov/wp-content/uploads/2021/06/cuda_training_series_cuda_debugging.pdf)
 * hope CUDA-GDB does not itself crash
 * hope CUDA-GDB produces a useful error message that you can analyze
 
