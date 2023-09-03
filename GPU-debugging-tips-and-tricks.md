@@ -18,4 +18,6 @@ As an _absolute last resort_ if it is impossible to reproduce the error you are 
 * hope CUDA-GDB does not itself crash
 * hope CUDA-GDB produces a useful error message that you can analyze
 
+NVIDIA also provides the `compute-sanitizer` tool that is essentially the equivalent of AddressSanitizer for NVIDIA GPUs: https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html. Unfortunately, it does not work as reliably as AddressSanitizer, and may itself crash while attempting to debug a GPU program.
+
 For more details, see: https://amrex-codes.github.io/amrex/docs_html/Debugging.html#basic-gpu-debugging
