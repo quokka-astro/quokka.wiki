@@ -7,6 +7,7 @@ The best way to debug on GPUs is to... not debug on GPUs. That is, it is always 
   * For more details, see: https://amrex-codes.github.io/amrex/docs_html/Debugging.html
 * Build Quokka without GPU support but with `-DCMAKE_BUILD_TYPE=Release -DENABLE_ASAN=ON`. This turns on the AddressSanitizer, which checks for out-of-bounds array accesses and other memory bugs. This is faster than the previous method, but it produces less informative error messages (e.g., no array indices).
   * This method may produce a lot of messages about memory leaks, [which are not *necessarily* bugs](https://developers.redhat.com/blog/2021/05/05/memory-error-checking-in-c-and-c-comparing-sanitizers-and-valgrind#leak), and should not cause GPU crashes. These messages [can be disabled](https://stackoverflow.com/questions/51060801/how-to-suppress-leaksanitizer-report-when-running-under-fsanitize-address) if you are looking for, e.g., out-of-bounds array accesses.
+  * The CI tests run with AddressSanitizer by default with various environment variables that change the error reporting. You may want to set these options when you run it: `ASAN_OPTIONS=abort_on_error=1:fast_unwind_on_malloc=1:detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=0 LSAN_OPTIONS=suppressions=tests/leak_suppress.txt`
   * For more information, see: https://www.osc.edu/resources/getting_started/howto/howto_use_address_sanitizer
 
 ### How to actually debug on GPUs
