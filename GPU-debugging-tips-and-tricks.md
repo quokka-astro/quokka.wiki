@@ -1,3 +1,7 @@
+### Preliminaries
+
+A good general guide to debugging simulation codes is given here (some details specific to WarpX, but mostly applies to all AMReX-based simulation codes): https://warpx.readthedocs.io/en/latest/usage/workflows/debugging.html
+
 ### Common bugs
 
 You might be reading this page because you have encountered a common type of bug:
