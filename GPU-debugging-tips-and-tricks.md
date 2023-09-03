@@ -1,3 +1,14 @@
+### Common bugs
+
+You might be reading this page because you have encountered a common type of bug:
+* an [out-of-bounds array access](https://www.geeksforgeeks.org/accessing-array-bounds-ccpp/)
+
+This is when the code accesses an array with an index that corresponds to an element that doesn't actually exist. In C++, this causes the computer to access a memory location that is completely unrelated to the array that you intended to access. In a CPU code, this usually causes a silently incorrect result, but on GPU, this may actually cause the simulation to crash. However, if you are accessing an `amrex::Array4` object *and you have compiled in Debug mode*, then AMReX will issue an error message when this occurs. There is a significant performance cost to this error checking, so it does not occur when compiled in Release mode.
+
+* accessing a host variable from the GPU
+
+The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code. Then the only way to detect this situation is to run Quokka under `cuda-gdb` (or the AMD equivalent).
+
 ### How to debug on GPUs
 
 The best way to debug on GPUs is to... not debug on GPUs. That is, it is always easier to instead debug the problem on a CPU-only run. GPU debugging is very painful and itself quite buggy. This is unfortunately true for all GPU vendors.
