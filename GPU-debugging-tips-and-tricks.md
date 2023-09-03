@@ -7,7 +7,7 @@ This is when the code accesses an array with an index that corresponds to an ele
 
 * accessing a host variable from the GPU
 
-The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code -- for instance, this can happen when the GPU code tries to dereference a pointer to an address in CPU memory. In that case, the only way to debug this error is to run Quokka under `cuda-gdb` (or the AMD equivalent).
+The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code -- for instance, this can happen when the GPU code tries to dereference a pointer to an address in CPU memory. In that case, the only way to debug this error is to run Quokka under `cuda-gdb` (or, on AMD GPUs, `rocgdb`).
 
 ### How to debug on GPUs
 
@@ -30,5 +30,13 @@ As an _absolute last resort_ if it is impossible to reproduce the error you are 
 * hope CUDA-GDB produces a useful error message that you can analyze
 
 NVIDIA also provides the `compute-sanitizer` tool that is essentially the equivalent of AddressSanitizer for NVIDIA GPUs: https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html. Unfortunately, it does not work as reliably as AddressSanitizer, and may itself crash while attempting to debug a GPU program.
+
+### GPU kernel asynchronicity
+
+**By default, GPU kernels launch asynchronously, i.e., execution of CPU code continues before the kernel starts on the GPU. This can cause synchronization problems if there is an implicit assumption about the order of operations with respect to CPU and GPU code.** The easiest way to debug this is to set the environment variables
+* `CUDA_LAUNCH_BLOCKING=1` on NVIDIA GPUs, or
+* `HIP_LAUNCH_BLOCKING=1` on AMD GPUs.
+
+This will cause the CPU to wait until the GPU kernel execution is complete before continuing past the call to `ParallelFor`.
 
 For more details, see: https://amrex-codes.github.io/amrex/docs_html/Debugging.html#basic-gpu-debugging
