@@ -7,7 +7,7 @@ This is when the code accesses an array with an index that corresponds to an ele
 
 * accessing a host variable from the GPU
 
-The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code -- for instance, this can happen when the GPU code tries to dereference a pointer to an address in CPU memory. Then the only way to detect this situation is to run Quokka under `cuda-gdb` (or the AMD equivalent).
+The second most common type of bug encountered in Quokka is accessing a host variable (i.e., a variable that can only be accessed from code that runs on the CPU) from code running on the GPU (i.e., within a `ParallelFor`). Sometimes the compiler will detect this situation and print an error message, but often this will only present an issue when actuallly running the code -- for instance, this can happen when the GPU code tries to dereference a pointer to an address in CPU memory. In that case, the only way to debug this error is to run Quokka under `cuda-gdb` (or the AMD equivalent).
 
 ### How to debug on GPUs
 
