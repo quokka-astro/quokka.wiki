@@ -33,6 +33,6 @@ An old rule of thumb for CPU-based MPI codes is that communication latency often
 * Split operations into multiple kernels in order to decrease register pressure
   * *However,* this may increase the time lost due to kernel launch latency. This is an engineering trade-off that must be determined by performance measurements on the GPU hardware. This trade-off may be different on GPUs from different vendors!
 
-* Avoiding using `printf`, `assert`, and `amrex::Abort` in GPU code in order to decrease register pressure. Both of these require using additional registers that could instead be allocated to the useful computations does in a kernel. This may require a significant code rewrite to handle errors in a different way. (You should *not* just ignore errors, e.g. in an iterative solver.)
+* Avoid using `printf`, `assert`, and `amrex::Abort` in GPU code in order to decrease register pressure. All of these functions require using additional registers that could instead be allocated to the useful computations does in a kernel. This may require a significant code rewrite to handle errors in a different way. (You should *not* just ignore errors, e.g. in an iterative solver.)
 
 * *Experts only:* Manually tune the number of GPU threads per block on a kernel-by-kernel basis. This can reduce register pressure by allowing each thread to use more registers. Note that this is an advanced optimization and should only be done with careful performance measurements done on multiple GPUs. See: https://amrex-codes.github.io/amrex/docs_html/GPU.html#gpu-block-size
