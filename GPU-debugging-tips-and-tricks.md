@@ -35,6 +35,8 @@ As an _absolute last resort_ if it is impossible to reproduce the error you are 
 
 NVIDIA also provides the `compute-sanitizer` tool that is essentially the equivalent of AddressSanitizer for NVIDIA GPUs: https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html. Unfortunately, it does not work as reliably as AddressSanitizer, and may itself crash while attempting to debug a GPU program.
 
+For AMD GPUs, you have to use the AMD-provided debugger `rocgdb`. A tutorial its use is here: https://www.olcf.ornl.gov/wp-content/uploads/2021/04/rocgdb_hipmath_ornl_2021_v2.pdf
+
 ### GPU kernel asynchronicity
 
 **By default, GPU kernels launch asynchronously, i.e., execution of CPU code continues before the kernel starts on the GPU. This can cause synchronization problems if there is an implicit assumption about the order of operations with respect to CPU and GPU code.** The easiest way to debug this is to set the environment variables
