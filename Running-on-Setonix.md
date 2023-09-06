@@ -23,5 +23,5 @@ export FI_CXI_RX_MATCH_MODE=software
 ```
 to your job scripts.
 
-## Customizing the visualization
+### Customizing the Ascent visualization
 Add an [`ascent_actions.yaml` file](https://ascent.readthedocs.io/en/latest/Actions/Actions.html) to the simulation working directory. This file can even be edited while the simulation is running!
