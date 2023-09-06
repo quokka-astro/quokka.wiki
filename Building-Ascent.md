@@ -1,7 +1,7 @@
 Ascent allows you to generate visualizations (as PNG images) of each plotfile while the simulation is running, without any extra effort.
 Ascent is not installed on any clusters we use by default, so you have to compile it yourself.
 
-**Note: On Setonix, Ascent is already built. Just set `export Ascent_DIR=`**
+**On Setonix, Ascent is already built.** Just set `export Ascent_DIR=/software/projects/pawsey0807/bwibking/ascent_06082023/install/ascent-develop/lib/cmake/ascent/`.
 
 ## Compiling Ascent
 1. Run `spack external find`.
