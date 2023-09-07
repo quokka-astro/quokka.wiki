@@ -46,3 +46,7 @@ For AMD GPUs, you have to use the AMD-provided debugger `rocgdb`. A tutorial its
 This will cause the CPU to wait until the GPU kernel execution is complete before continuing past the call to `ParallelFor`.
 
 For more details, see: https://amrex-codes.github.io/amrex/docs_html/Debugging.html#basic-gpu-debugging
+
+### When all else fails: Debugging with `printf`
+
+If you have tried *all* of the above steps, then you have to resort to adding `printf` statements within the GPU code. Note that `printf` inside GPU code is different from the CPU-side `printf` function: https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#formatted-output
