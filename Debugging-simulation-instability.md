@@ -25,9 +25,11 @@ The solution is either to reduce the timestep or add additional dissipation:
   * Quokka reduces to first-order in space automatically, **but currently does not reduce the time integration to forward Euler** (will be fixed by https://github.com/quokka-astro/quokka/pull/221)
 
 * use wavespeed estimates that are robust for strong shocks
-  * doing this requires additional assumptions about the EOS ([Miller & Puckett 1996](https://www.sciencedirect.com/science/article/pii/S0021999196902004))
-  * Quokka attempts to do this for ideal gases and as well as materials that can be approximated with a Mie-Gruniesen EOS (see [Rider 1999](https://www.osti.gov/biblio/760447))
-  * No code changes should be required unless you are simulating an exotic material or a condensed matter phase transition (gaseous phase transitions do not cause any issues; see [Bethe 1942](https://link.springer.com/chapter/10.1007/978-1-4612-2218-7_11))
+  * The eigenvalues of the Roe-average state do not provide correct bounds for very strong shocks.
+  * If the shocks at the interface travel faster than the wavespeed estimates, there will be insufficient entropy production.
+  * Doing this requires additional assumptions about the EOS ([Miller & Puckett 1996](https://www.sciencedirect.com/science/article/pii/S0021999196902004)).
+  * Quokka attempts to do this for ideal gases and as well as materials that can be approximated with a Mie-Gruniesen EOS (see [Rider 1999](https://www.osti.gov/biblio/760447)).
+  * No code changes should be required unless you are simulating an exotic material or a condensed matter phase transition (gaseous phase transitions do not cause any issues; see [Bethe 1942](https://link.springer.com/chapter/10.1007/978-1-4612-2218-7_11)).
 
 * add artificial viscosity
   * This can be helpful because it adds dissipation when shocks are propagating transverse to the interface.
