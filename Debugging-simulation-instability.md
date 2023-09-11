@@ -21,7 +21,7 @@ The solution is either to reduce the timestep or add additional dissipation:
   * If the simulation still fails, this usually indicates a stability problem that will probably not be fixed by further timestep reductions.
 
 * revert to a first-order update in problem cells
-  * This *is* provably entropy stable (as long as the Riemann solver itself is, which requires robust wavespeeds)
+  * For a sufficiently small timestep, this is provably entropy stable and positivity-preserving (as long as the Riemann solver itself is, which requires robust wavespeeds)
   * Quokka reduces to first-order in space automatically, **but currently does not reduce the time integration to forward Euler** (will be fixed by https://github.com/quokka-astro/quokka/pull/221)
 
 * use wavespeed estimates that are robust for strong shocks
