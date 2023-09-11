@@ -28,8 +28,10 @@ The solution is either to reduce the timestep or add additional dissipation:
   * No code changes should be required unless you are simulating an exotic material or a condensed matter phase transition (gaseous phase transitions do not cause any issues; see [Bethe 1942](https://link.springer.com/chapter/10.1007/978-1-4612-2218-7_11))
 
 * add artificial viscosity
+  * This can be helpful because it adds dissipation when shocks are propagating transverse to the interface.
+  * For entropy stability, it is important that the velocity divergence estimator is based on the cell-average velocities surrounding the interface, *not* the reconstructed velocities.
   * This can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`
-  * This is identical to the coefficient used in [Colella and Woodward 1984](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract).
+  * This parameter is identical to the artificial viscosity coefficient described in [Colella and Woodward 1984](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract).
 
 ### Floors: the last refuge of the desperate
 
