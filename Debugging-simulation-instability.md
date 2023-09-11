@@ -18,7 +18,7 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * revert to a first-order update in problem cells
   * This *is* provably entropy stable (as long as the Riemann solver itself is, which requires robust wavespeeds)
-  * Quokka reduces to first-order in space automatically, but currently does *not* reduce the time integration to forward Euler
+  * Quokka reduces to first-order in space automatically, **but currently does not reduce the time integration to forward Euler** (will be fixed by https://github.com/quokka-astro/quokka/pull/221)
 
 * use wavespeed estimates that are robust for strong shocks
   * doing this requires additional assumptions about the EOS
