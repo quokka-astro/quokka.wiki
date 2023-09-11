@@ -29,7 +29,7 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * add artificial viscosity
   * This can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`
-  * This is identical to the coefficient used in [Colella and Woodward 1984](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract))
+  * This is identical to the coefficient used in [Colella and Woodward 1984](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract).
 
 ### Floors: the last refuge of the desperate
 
