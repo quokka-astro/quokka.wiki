@@ -13,13 +13,20 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * set the initial timestep to be 0.1 or 0.01 of the CFL timestep by setting `sim.initDt_` appropriately
 
-* re-try the hydro update with a smaller timestep (Quokka will do this automatically, but only up to a maximum reduction factor)
+* re-try the hydro update with a smaller timestep
+  * Quokka will do this automatically, but only up to a maximum hard-coded number of retries
 
-* revert to a first-order update in problem cells (this is provably entropy stable, as long as the Riemann solver itself is; Quokka will do this automatically for each RK stage, but currently does not revert to forward Euler in problem cells)
+* revert to a first-order update in problem cells
+  * This *is* provably entropy stable (as long as the Riemann solver itself is, which requires robust wavespeeds)
+  * Quokka reduces to first-order in space automatically, but currently does *not* reduce the time integration to forward Euler
 
-* use wavespeed estimates that are robust for strong shocks (doing this requires additional assumptions about the EOS; Quokka attempts to do this for ideal gases and materials that can be approximated with a Mie-Gruniesen EOS)
+* use wavespeed estimates that are robust for strong shocks
+  * doing this requires additional assumptions about the EOS
+  * Quokka attempts to do this for ideal gases and as well as materials that can be approximated with a Mie-Gruniesen EOS
 
-* add artificial viscosity (this can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`; this is identical to the coefficient used in [Colella and Woodward [1984]](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract))
+* add artificial viscosity
+  * This can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`
+  * This is identical to the coefficient used in [Colella and Woodward [1984]](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract))
 
 ### Floors: the last refuge of the desperate
 
