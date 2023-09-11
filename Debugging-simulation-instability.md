@@ -34,7 +34,7 @@ The solution is either to reduce the timestep or add additional dissipation:
 * add artificial viscosity
   * This can be helpful because it adds dissipation when shocks are propagating transverse to the interface.
   * For sufficient entropy production, it is important that the velocity divergence estimator is based on the cell-average velocities surrounding the interface, *not* the reconstructed velocities.
-  * This can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`
+  * This can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`. A value of `0.1` is recommended.
   * This parameter is identical to the artificial viscosity coefficient described in [Colella and Woodward 1984](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract).
 
 ### Floors: the last refuge of the desperate
