@@ -41,4 +41,4 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 As an absolute last resort, one can enable density and/or temperature floors for a simulation using Quokka's `EnforceLimits` function.
 
-This may be necessary because the positivity-preserving timestep for a state near vacuum is too small to be feasible. In principle, this may be possible to avoid by falling back to a Riemann solver with a less restrictive positivity-preserving timestep, such as the Local Lax-Friedrichs (LLF) Riemann solver ([Perthame & Shu (1996)](https://link.springer.com/article/10.1007/s002110050187)), but this is not implemented in Quokka.
+This may be necessary because the positivity-preserving timestep for a state near vacuum is too small to be feasible. In principle, this may be possible to avoid by falling back to a Riemann solver with a less restrictive positivity-preserving timestep, such as the Local Lax-Friedrichs (LLF) Riemann solver ([Perthame & Shu 1996](https://link.springer.com/article/10.1007/s002110050187)), but this is not implemented in Quokka.
