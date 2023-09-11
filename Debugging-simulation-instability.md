@@ -23,6 +23,7 @@ The solution is either to reduce the timestep or add additional dissipation:
 * use wavespeed estimates that are robust for strong shocks
   * doing this requires additional assumptions about the EOS ([Miller & Puckett 1996](https://www.sciencedirect.com/science/article/pii/S0021999196902004))
   * Quokka attempts to do this for ideal gases and as well as materials that can be approximated with a Mie-Gruniesen EOS (see [Rider 1999](https://www.osti.gov/biblio/760447))
+  * No code changes should be required unless you are simulating an exotic material or a condensed matter phase transition (gaseous phase transitions do not cause any issues; see [Bethe 1942](https://link.springer.com/chapter/10.1007/978-1-4612-2218-7_11))
 
 * add artificial viscosity
   * This can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`
