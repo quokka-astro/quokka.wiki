@@ -21,7 +21,7 @@ The solution is either to reduce the timestep or add additional dissipation:
   * Quokka reduces to first-order in space automatically, **but currently does not reduce the time integration to forward Euler** (will be fixed by https://github.com/quokka-astro/quokka/pull/221)
 
 * use wavespeed estimates that are robust for strong shocks
-  * doing this requires additional assumptions about the EOS ([Miller & Puckett 1996](https://www.sciencedirect.com/science/article/pii/S0021999196902004)
+  * doing this requires additional assumptions about the EOS ([Miller & Puckett 1996](https://www.sciencedirect.com/science/article/pii/S0021999196902004))
   * Quokka attempts to do this for ideal gases and as well as materials that can be approximated with a Mie-Gruniesen EOS (see [Rider 1999](https://www.osti.gov/biblio/760447))
 
 * add artificial viscosity
