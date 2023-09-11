@@ -11,6 +11,8 @@ If a simulation goes unstable, it is almost certainly due to one of the above pr
 
 The solution is either to reduce the timestep or add additional dissipation:
 
+* set the initial timestep to be 0.1 or 0.01 of the CFL timestep by setting `sim.initDt_` appropriately
+
 * re-try the hydro update with a smaller timestep (Quokka will do this automatically, but only up to a maximum reduction factor)
 
 * revert to a first-order update in problem cells (this is provably entropy stable, as long as the Riemann solver itself is; Quokka will do this automatically for each RK stage, but currently does not revert to forward Euler in problem cells)
