@@ -14,7 +14,9 @@ The solution is either to reduce the timestep or add additional dissipation:
 * set the initial timestep to be 0.1 or 0.01 of the CFL timestep by setting `sim.initDt_` appropriately
 
 * re-try the hydro update with a smaller timestep
-  * Quokka will do this automatically, but only up to a maximum hard-coded number of retries
+  * This is necessary because the positivity-preserving timestep may be much smaller than the CFL-limited timestep near the boundary of realizable states ([Linde & Roe 1997](https://deepblue.lib.umich.edu/bitstream/handle/2027.42/77032/AIAA-1997-2098-398.pdf?sequence=1)).
+  * Quokka will do this automatically, but only up to a maximum hard-coded number of retries.
+  * If the simulation still fails, this usually indicates a stability problem that will probably not be fixed by further timestep reductions.
 
 * revert to a first-order update in problem cells
   * This *is* provably entropy stable (as long as the Riemann solver itself is, which requires robust wavespeeds)
