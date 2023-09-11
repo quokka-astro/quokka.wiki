@@ -17,7 +17,7 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * revert to a first-order update in problem cells (this is provably entropy stable, as long as the Riemann solver itself is; Quokka will do this automatically for each RK stage, but currently does not revert to forward Euler in problem cells)
 
-* use more robust wavespeed estimates (doing this requires additional assumptions about the EOS; Quokka attempts to do this for ideal gases and materials that can be approximated with a Mie-Gruniesen EOS)
+* use wavespeed estimates that are robust for strong shocks (doing this requires additional assumptions about the EOS; Quokka attempts to do this for ideal gases and materials that can be approximated with a Mie-Gruniesen EOS)
 
 * add artificial viscosity (this can be enabled in Quokka with the runtime parameter `hydro.artificial_viscosity_coefficient`; this is identical to the coefficient used in [Colella and Woodward [1984]](https://ui.adsabs.harvard.edu/abs/1984JCoPh..54..174C/abstract))
 
