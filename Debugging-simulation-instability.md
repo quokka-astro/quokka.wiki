@@ -22,7 +22,7 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * revert to a first-order update in problem cells
   * For a sufficiently small timestep, this is provably entropy stable and positivity-preserving (as long as the Riemann solver itself is, which requires robust wavespeeds)
-  * Quokka reduces to first-order in space and time automatically, but there is currently an inconsistency in the treatment of cells at box boundaries (https://github.com/quokka-astro/quokka/issues/374).
+  * Quokka reduces to first-order in space and time automatically.
 
 * use wavespeed estimates that are robust for strong shocks
   * The eigenvalues of the Roe-average state do not provide correct bounds for very strong shocks.
@@ -41,4 +41,4 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 As an absolute last resort, one can enable density and/or temperature floors for a simulation using Quokka's `EnforceLimits` function.
 
-This may be necessary because the positivity-preserving timestep for a state near vacuum is too small to be feasible. In principle, this may be possible to avoid by falling back to a Riemann solver with a less restrictive positivity-preserving timestep, such as the Local Lax-Friedrichs (LLF) Riemann solver ([Perthame & Shu 1996](https://link.springer.com/article/10.1007/s002110050187)), but this is not implemented in Quokka.
+This may be necessary if the positivity-preserving timestep for a state near vacuum is too small to be feasible.
