@@ -22,7 +22,8 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * revert to a first-order update in problem cells
   * For a sufficiently small timestep, this is provably entropy stable and positivity-preserving (as long as the Riemann solver itself is, which requires robust wavespeeds)
-  * Quokka reduces to first-order in space and time automatically.
+  * Quokka reduces to first-order in space and time automatically when the density is negative in a given cell.
+  * In the future, Quokka could be extended to also revert to first-order based on entropy.
 
 * use wavespeed estimates that are robust for strong shocks
   * The eigenvalues of the Roe-average state do not provide correct bounds for very strong shocks.
