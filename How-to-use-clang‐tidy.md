@@ -14,4 +14,4 @@ If you aren't already using VSCode, download it here: https://code.visualstudio.
 
 You can also run `clang-tidy` from the command line: https://clang.llvm.org/extra/clang-tidy/#using-clang-tidy
 
-To see the clang-tidy warnings that are relevant only to the code changes you've made, you can use the `clang-tidy-diff` script: https://clang.llvm.org/extra/doxygen/clang-tidy-diff_8py_source.html
+To see the clang-tidy warnings that are relevant only to the code changes you've made, you can use the `clang-tidy-diff.py` script: https://clang.llvm.org/extra/doxygen/clang-tidy-diff_8py_source.html
