@@ -15,6 +15,10 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 * set the initial timestep to be 0.1 or 0.01 of the CFL timestep by setting `sim.initDt_` appropriately
 
+* lower the CFL number. It should be in the range 0.1-0.3. If it's above 0.3, it's linearly unstable, so it will never work. If it's below 0.1, it's sufficiently low that the simulation will be very inefficient. If it still doesn't work, reducing it further probably won't help.
+
+* reduce the order of the spatial reconstruction. By default PPM reconstruction is used, but PLM (with minmod limiter) can be used instead. It is much more dissipative, and therefore, stable.
+
 * re-try the hydro update with a smaller timestep
   * This is necessary because the positivity-preserving timestep may be much smaller than the CFL-limited timestep near the boundary of realizable states ([Linde & Roe 1997](https://deepblue.lib.umich.edu/bitstream/handle/2027.42/77032/AIAA-1997-2098-398.pdf?sequence=1)).
   * Quokka will do this automatically, but only up to a maximum hard-coded number of retries.
