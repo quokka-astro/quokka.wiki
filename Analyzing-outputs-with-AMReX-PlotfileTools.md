@@ -8,6 +8,6 @@ Other tools:
 * [`fboxinfo`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/fboxinfo.cpp) prints out the indices of all the Boxes in a plotfile
 * [`fcompare`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/fcompare.cpp) calculates the absolute and relative errors between plotfiles in L-inf norm
 * [`fextrema`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/fextrema.cpp) calculates the minimum and maximum values of all variables in a plotfile
-* [`fnan`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/fextrema.cpp) determines whether there are any NaNs in a plotfile
+* [`fnan`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/fnan.cpp) determines whether there are any NaNs in a plotfile
 * [`ftime`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/ftime.cpp) prints the simulation time of each plotfile
 * [`fvarnames`](https://github.com/AMReX-Codes/amrex/blob/development/Tools/Plotfile/fvarnames.cpp) prints the names of all the variables in a given plotfile
