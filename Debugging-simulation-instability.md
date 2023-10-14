@@ -46,4 +46,4 @@ The solution is either to reduce the timestep or add additional dissipation:
 
 As an absolute last resort, one can enable density and/or temperature floors for a simulation using Quokka's `EnforceLimits` function.
 
-This may be necessary if the positivity-preserving timestep for a state near vacuum is too small to be feasible.
+This may be necessary if the positivity-preserving timestep for a state near vacuum is too small to be feasible. A temperature floor may also be necessary in order to prevent the auxiliary internal energy from becoming negative when there is strong cooling.
