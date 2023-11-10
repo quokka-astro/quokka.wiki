@@ -24,6 +24,7 @@ The best way to debug on GPUs is to... not debug on GPUs. That is, it is always 
   * This method may produce a lot of messages about memory leaks, [which are not *necessarily* bugs](https://stackoverflow.com/a/654766), and should not cause GPU crashes. These messages [can be disabled](https://stackoverflow.com/questions/51060801/how-to-suppress-leaksanitizer-report-when-running-under-fsanitize-address) if you are looking for, e.g., out-of-bounds array accesses, which is a class of bug that can cause a GPU crash.
   * It is recommended to set these environment variables when you run it: `ASAN_OPTIONS=abort_on_error=1:fast_unwind_on_malloc=1:detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=0`. Note that CTest appends its own options to this environment variable when running tests, so it is recommended to run the simulation manually (i.e., without `make test`, `ninja test`, or `ctest`).
   * For more information, see: https://www.osc.edu/resources/getting_started/howto/howto_use_address_sanitizer
+* On AMD GPUs, there is a GPU-aware AddressSanitizer (see https://rocm.docs.amd.com/en/latest/understand/using_gpu_sanitizer.html#compiling-for-address-sanitizer). Currently, enabling this requires manually changing the compiler flags.
 
 ### How to actually debug on GPUs
 
@@ -36,6 +37,8 @@ As an _absolute last resort_ if it is impossible to reproduce the error you are 
 NVIDIA also provides the `compute-sanitizer` tool that is essentially the equivalent of AddressSanitizer for NVIDIA GPUs: https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html. Unfortunately, it does not work as reliably as AddressSanitizer, and may itself crash while attempting to debug a GPU program.
 
 For AMD GPUs, you have to use the AMD-provided debugger `rocgdb`. A tutorial its use is here: https://www.olcf.ornl.gov/wp-content/uploads/2021/04/rocgdb_hipmath_ornl_2021_v2.pdf
+
+AMD also provides a GPU-aware AddressSanitizer that can be enabled when building Quokka. Currently, the compiler flags must be manually modified in order to enable this. For details, see: https://rocm.docs.amd.com/en/latest/understand/using_gpu_sanitizer.html#compiling-for-address-sanitizer.
 
 ### GPU kernel asynchronicity
 
