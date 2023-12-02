@@ -1,3 +1,3 @@
 ### Welcome to the quokka wiki!
 
-This is for documentation on common user issues and recommendations for analysis tools.
+This is for *developer* documentation. Documentation for users is located here: https://quokka-astro.github.io/quokka/
